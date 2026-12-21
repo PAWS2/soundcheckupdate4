@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Sound Check: spectrum, EQ advice, feedback detection, meters, room check and saved sounds,
+"""Sound Check 1.0 (build 1). Built by Darren Morgan. Copyright (c) 2026 Darren Morgan, PP Records UK. All rights reserved.
+Sound Check: spectrum, EQ advice, feedback detection, meters, room check and saved sounds,
 to run beside X Air Edit. Keep stagehand_mixer.py in the same folder.
 Usage: python soundcheck.py MIXER_IP XR18  (or: demo XR18)"""
 import json, math, re, struct, threading, time
@@ -842,7 +843,7 @@ m.EXTRA.update({
 
 m.PAGE = r"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Sound Check"><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><meta name=theme-color content="#161b20">
-<title>Sound Check</title><style>
+<title>Sound Check</title><meta name=author content="Darren Morgan"><meta name=copyright content="Copyright 2026 Darren Morgan, PP Records UK. All rights reserved."><meta name=application-name content="Sound Check 1.0 (build 1)"><style>
 :root{--bg:#161b20;--panel:#1f262c;--panel2:#2a333a;--line:#38434b;--ink:#edf1f2;--mut:#93a1ab;--teal:#5fc6b8;--hot:#ff6b5e;--amber:#ffb454;--vio:#b79cff;--tape:#e9dfa8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
@@ -1170,6 +1171,7 @@ body.gfull #loudPanel,body.gfull #splPanel{display:none!important}
 <div class=row2><button class=pri onclick=repPrint()>Print or save as PDF</button><button onclick=repSave()>Save report (.html)</button><button onclick=repCsv()>Save numbers (.csv)</button></div>
 <div class=mute style="font-size:11px">The report includes the graph, levels, loudness, the sound level log, line check, problems and changes made. Choose Save as PDF in the print window.</div></section>
 
+<section data-g=more class=panel id=aboutPanel><h3>About</h3><div><b>Sound Check</b> version 1.0 (build 1)</div><div class=mute>Built by Darren Morgan.<br>&copy; 2026 Darren Morgan, PP Records UK. All rights reserved.<br>Not affiliated with, or endorsed by, Behringer, Midas or Music Tribe. Behringer, Midas and X Air are trademarks of their owners.</div></section>
 <details data-g=more class=panel><summary>Room check with pink noise</summary>
 <div class=mute>Plays pink noise through the PA, so warn people first. Put a measurement microphone where the audience sits, start listening with Check this channel, and keep the fader down until you hear it at a safe level.</div>
 <div class=row><select id=odev></select><label class=ctl>Level <input id=olev type=number min=-60 max=-15 value=-35 style=width:4.5em> dB</label>
@@ -1204,7 +1206,7 @@ body.gfull #loudPanel,body.gfull #splPanel{display:none!important}
 <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd></span><span>Previous and next channel</span><span><kbd>,</kbd> <kbd>.</kbd></span><span>Previous and next panel on the right</span>
 <span><kbd>C</kbd></span><span>Check this channel</span><span><kbd>R</kbd></span><span>Restart the average and loudness</span>
 <span><kbd>Enter</kbd> <kbd>X</kbd> <kbd>S</kbd></span><span>During a line check: OK, fault, skip</span><span><kbd>H</kbd> or <kbd>?</kbd></span><span>This list</span></div>
-<div class=row><button class=pri onclick="keysBox.hidden=true">Close</button></div></div></div>
+<div class=mute style="margin-top:10px;font-size:11px">Sound Check version 1.0 (build 1). Built by Darren Morgan. &copy; 2026 Darren Morgan, PP Records UK. All rights reserved.</div><div class=row><button class=pri onclick="keysBox.hidden=true">Close</button></div></div></div>
 
 <script>
 let wfRows=[],wfT=0,wfDirty=true,wfKey='',wfCv=document.createElement('canvas'),wfSpan=30,wfGeom=null,cursorY=null,MB={mode:'raw',s:{}},splLog=[],lc={on:false,i:0,res:{},pk:{},hit:0,wait:0,fromAuto:false},loudLast=null;
@@ -1502,7 +1504,7 @@ async function repBuild(print){draw();let act=null;try{act=await api('actlog',{}
  if(k.bands&&k.bands.length)h+='<h2>EQ on this channel</h2><table><tr><th>Band</th><th>Type</th><th>Frequency</th><th>Gain</th><th>Q</th></tr>'+k.bands.map(b=>'<tr><td>'+b.n+'</td><td>'+TYPES[b.t]+'</td><td>'+fmtF(b.f)+'</td><td>'+(b.t==0||b.t==5?'':b.g+' dB')+'</td><td>'+(b.t==0||b.t==5?'':b.q)+'</td></tr>').join('')+'</table>'+(k.eqon===false?'<p>EQ is switched off.</p>':'');
  if(snapCmp!=null){const sd=snapDiffData();if(sd){h+='<h2>Compared with snapshot "'+esc(sd.s.name)+'" ('+esc(sd.s.time)+')</h2>'+(sd.lvl!=null?'<p>Overall level change: '+(sd.lvl>0?'+':'')+sd.lvl+' dB</p>':'')+'<table><tr>'+sd.rows.map(r=>'<th>'+fmtHz(r.f)+'</th>').join('')+'</tr><tr>'+sd.rows.map(r=>'<td>'+(r.d>0?'+':'')+r.d+'</td>').join('')+'</tr></table>'+(sd.chg.length?'<p>'+sd.chg.map(esc).join('<br>')+'</p>':'<p>EQ unchanged.</p>')}}
  if(act&&act.items&&act.items.length)h+='<h2>Changes sent to the mixer</h2><table><tr><th>Time</th><th>Change</th></tr>'+act.items.slice().reverse().map(a=>'<tr><td>'+new Date(a.t*1000).toLocaleTimeString()+'</td><td>'+esc(a.text)+(a.undo?' (undo)':'')+'</td></tr>').join('')+'</table>';
- h+='<p class=m style="margin-top:30px">Made with Sound Check.</p>';
+ h+='<p class=m style="margin-top:30px">Made with Sound Check version 1.0 (build 1). Built by Darren Morgan. &copy; 2026 Darren Morgan, PP Records UK. All rights reserved.</p>';
  if(print){h+='<script>addEventListener("load",function(){setTimeout(function(){print()},500)})<\/script>';const u=URL.createObjectURL(new Blob([h],{type:'text/html'})),wnd=window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000);
   if(wnd){say('Choose Save as PDF in the print window.');return}say('The browser blocked the print window. Saving the report instead: open it and print it from there.')}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='SoundCheck-report-'+d.toISOString().slice(0,10)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);say('Report saved to your downloads.')}

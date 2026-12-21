@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Stagehand: remote control for XR12/16/18 and X18 mixers, with feedback detection and auto-EQ.
+"""Sound Check 1.0 (build 1). Built by Darren Morgan. Copyright (c) 2026 Darren Morgan, PP Records UK. All rights reserved.
+Stagehand: remote control for XR12/16/18 and X18 mixers, with feedback detection and auto-EQ.
 Install:  pip install numpy sounddevice
 Run:      python stagehand_mixer.py 192.168.1.1 XR18   (mixer IP, then XR12, XR16, XR18, X18, MR12 or MR18)
           python stagehand_mixer.py demo XR12          (no mixer needed)
 """
+VERSION, BUILD = "1.0", 1
+COPYRIGHT = "Copyright (c) 2026 Darren Morgan, PP Records UK. All rights reserved."
+BUILT_BY = "Darren Morgan"
 import json, math, os, secrets, socket, struct, subprocess, sys, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
@@ -668,6 +672,7 @@ def lan_ip(target=None):
 
 def run():
     global PORT
+    print(f"Sound Check version {VERSION} (build {BUILD}). Built by {BUILT_BY}.\n{COPYRIGHT}\n")
     for PORT in range(8765, 8785):
         try:
             with socket.create_connection(("127.0.0.1", PORT), 0.2): continue   # already in use

@@ -1,4 +1,5 @@
-"""Double-click starter: asks the questions, then runs Sound Check."""
+"""Sound Check 1.0 (build 1). Built by Darren Morgan. Copyright (c) 2026 Darren Morgan, PP Records UK. All rights reserved.
+Double-click starter: asks the questions, then runs Sound Check."""
 import sys, os, socket, struct, time
 
 models = ("XR12", "XR16", "XR18", "X18", "MR12", "MR18")
