@@ -7,7 +7,7 @@ sim = open("demo_sim.js").read()
 block = sim[sim.index("const TARGETS="):sim.index("const TOO_MUCH=")]
 eng = open("phone_engine.js").read().replace("const TARGETS=__TARGETS__,HPF=__HPF__;", block)
 head = ('<meta name="theme-color" content="#0c1114"><link rel="manifest" href="manifest.webmanifest">'
-        '<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">'
+        '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">'
         '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sound Check">'
         '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">')
 css = ('<style>#lblDev,#lblInp,#inNote,#shareMenu,details.panel:not(#calPanel),#bRing,#inMenu:not(:has(#micSel:not([hidden]))){display:none!important}'
